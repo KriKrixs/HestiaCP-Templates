@@ -3,8 +3,6 @@
 Template and file edit made by [HardCPP](https://github.com/hardcpp)
 Others made by made by [Kylian "Krixs" BARUSSEAU](https://github.com/KriKrixs)
 
-
-
 ## Installation
 
 - Push the [easy_reverse_proxy.stpl](easy_reverse_proxy.stpl), [easy_reverse_proxy.tpl](easy_reverse_proxy.tpl) and [easy_reverse_proxy.sh](easy_reverse_proxy.sh) files into 

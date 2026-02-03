@@ -12,8 +12,23 @@ conf_1="$home_dir/$user/conf/web/$domain/nginx.conf"
 conf_2="$home_dir/$user/conf/web/$domain/nginx.ssl.conf"
 
 clean_proxy_exts=${proxy_exts//[[:space:]]/}
-read -r proto ip port <<< "${clean_proxy_exts//,/ }"
-rp_target="$proto://$ip:$port"
+
+proto=${clean_proxy_exts%%,*}
+rest=${clean_proxy_exts#*,}
+
+ip=${rest%%,*}
+rest=${rest#*,}
+
+port=${rest%%,*}
+path=${rest#*,}
+
+if [[ "$path" == "$rest" ]]; then
+    rp_target="$proto://$ip:$port"
+else
+    path=${path//,/\/}
+    rp_target="$proto://$ip:$port/$path"
+fi
+
 echo $rp_target > /tmp/last.log
 echo $conf_1 >> /tmp/last.log
 
